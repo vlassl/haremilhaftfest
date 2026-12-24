@@ -3,42 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Har Emil och Johanna haft bröllopsfest än?</title>
+<title>~*~ Har Emil och Johanna haft bröllopsfest än? ~*~</title>
 <meta name="description" content="NEJ, de lever ännu i synd.">
 <meta name="robots" content="noindex">
 <style>
   * { box-sizing: border-box; margin: 0; }
   body {
-    min-height: 100vh; min-height: 100svh;
+    min-height: 100vh; min-height: 100svh; padding: 1rem .75rem 5.5rem;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: clamp(1.25rem, 3.5vh, 2.25rem); padding: 2rem 1.25rem 6rem; text-align: center;
-    background: #7d1128; color: #fff4e6;
-    font-family: Georgia, "Times New Roman", serif;
+    background: #fff; color: #000080; text-align: center;
+    font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
   }
-  h1 { font-size: clamp(1.4rem, 5vw, 2.4rem); font-weight: 400; text-wrap: balance; }
-  .nej { font-size: clamp(5.5rem, 28vw, 11rem); font-weight: 700; line-height: .85; }
-  .synd { margin-top: 1.2rem; font-size: clamp(1.5rem, 6vw, 3rem); font-style: italic; }
+  .ram { width: 100%; max-width: 620px; padding: 5px; border: 4px outset #ffc0dc; background: #ffc0dc; }
+  .inre { padding: 1.1rem .8rem; border: 3px inset #ffc0dc; background: #fff; }
+  .klockor { font-size: 2.4rem; line-height: 1.2; }
+  .klockor span { display: inline-block; animation: gunga 1s ease-in-out infinite alternate; transform-origin: top; }
+  h1 { margin: .4rem 0; font-size: clamp(1.4rem, 6vw, 2.2rem); line-height: 1.25; color: #ff1493; text-shadow: 2px 2px 0 #ffd9ec; text-wrap: balance; }
+  hr { height: 6px; margin: 1rem 0; border: 0; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta); }
+  .nej { font: 900 clamp(5rem, 26vw, 9rem)/1 "Times New Roman", Times, serif; color: #f00; text-shadow: 2px 2px 0 #ff0, 4px 4px 0 #000080; }
+  .synd { margin-top: .5rem; font: italic 700 clamp(1.4rem, 6.5vw, 2.2rem)/1.2 "Times New Roman", Times, serif; color: #800080; }
+  .siffror { display: inline-flex; gap: 2px; padding: 4px; border: 4px ridge #c0c0c0; background: #808080; }
+  .siffror b { padding: .1em .22em; background: #000; color: #0f0; font: 700 2.6rem/1.1 "Courier New", Courier, monospace; }
+  .dagar { margin-top: .5rem; font-size: 1.05rem; }
+  .fot { margin-top: 1rem; font: .85rem/1.4 "Times New Roman", Times, serif; color: #333; }
   .shame {
     position: fixed; left: 0; right: 0; bottom: 0; overflow: hidden; white-space: nowrap;
-    padding: .35em 0 calc(.35em + env(safe-area-inset-bottom)); background: #ffc857; color: #7d1128;
-    font-size: clamp(1.8rem, 8vw, 3.5rem); font-weight: 700; line-height: 1; letter-spacing: .04em;
+    padding: .3em 0 calc(.3em + env(safe-area-inset-bottom)); background: #ff0; color: #f00; border-top: 4px outset #ff0;
+    font: 900 clamp(1.8rem, 8vw, 3rem)/1 "Times New Roman", Times, serif;
   }
   .band { display: inline-block; animation: rulla 40s linear infinite; }
   .band span { display: inline-block; padding-right: .5em; animation: blink 1.2s step-end infinite; }
   @keyframes rulla { to { transform: translateX(-50%); } }
   @keyframes blink { 0% { opacity: 1; } 65% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .band, .band span { animation: none; } }
-  .dagar { font-size: clamp(1.1rem, 4vw, 1.5rem); line-height: 1.4; text-wrap: balance; }
-  .dagar strong { display: block; font-size: clamp(3rem, 14vw, 6rem); line-height: 1.1; color: #ffc857; font-variant-numeric: tabular-nums; }
+  @keyframes gunga { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+  @media (prefers-reduced-motion: reduce) { .band, .band span, .klockor span { animation: none; } }
 </style>
 </head>
 <body>
-  <h1>Har Emil och Johanna haft bröllopsfest än?</h1>
-  <main>
+  <main class="ram"><div class="inre">
+    <p class="klockor" aria-hidden="true"><span>🔔</span> 💒 <span>🔔</span></p>
+    <h1>Har Emil och Johanna haft bröllopsfest än?</h1>
+    <hr>
     <p class="nej">NEJ,</p>
     <p class="synd">de lever ännu i synd</p>
-  </main>
-  <p class="dagar"><strong id="antal">0</strong><span id="enhet">dagar</span> sedan det hittills oinfriade löftet</p>
+    <hr>
+    <p class="siffror" id="antal"></p>
+    <p class="dagar"><span id="enhet">dagar</span> sedan det hittills oinfriade löftet</p>
+    <p class="fot">💍 🚧 Bröllopsfesten är under konstruktion 🚧 💍<br>Sidan visas bäst i Netscape Navigator, 800×600</p>
+  </div></main>
   <p class="shame" aria-label="Shame shame shame"><span class="band" id="band" aria-hidden="true"></span></p>
 <script>
   // Två identiska halvor ger sömlös rullning
@@ -52,7 +64,9 @@
       timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit"
     }).format(new Date());
     const n = Math.max(0, Math.round((Date.parse(idag) - Date.parse(LOFTE)) / 864e5));
-    document.getElementById("antal").textContent = n.toLocaleString("sv-SE");
+    const el = document.getElementById("antal");
+    el.setAttribute("aria-label", n);
+    el.innerHTML = [...String(n).padStart(5, "0")].map(s => "<b>" + s + "</b>").join("");
     document.getElementById("enhet").textContent = n === 1 ? "dag" : "dagar";
   }
   uppdatera();
